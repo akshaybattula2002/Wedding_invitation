@@ -86,18 +86,44 @@ export function MusicButton({ music, preview = false }) {
   );
 }
 
-/** Bottom bar: language switch (left) + WhatsApp share (right), like the reference. */
-export function BottomBar({ shareUrl }) {
+/** Bottom bar: language switch (left) + Next section arrow / WhatsApp share (right). */
+export function BottomBar({ shareUrl, preview = false, showNext = false, onNext }) {
   const { lang, setLang, ui, content } = useSite();
   const text = `${tr(content.meta.shareMessage, lang)} ${shareUrl}`;
+  const nextBtn = showNext && onNext && (
+    <button
+      type="button"
+      onClick={onNext}
+      aria-label={lang === 'te' ? 'తదుపరి విభాగం' : 'Next section'}
+      title={lang === 'te' ? 'తదుపరి విభాగం' : 'Next section'}
+      className="pointer-events-auto grid h-11 w-11 place-items-center rounded-full border border-gold/45 bg-white/95 text-gold shadow-lg backdrop-blur-md transition-transform hover:scale-105 active:scale-95"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+  );
+
   return (
-    <div className="no-print pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-between p-4" style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
-      <button className="pill pointer-events-auto" onClick={() => setLang(lang === 'en' ? 'te' : 'en')} lang={lang === 'en' ? 'te' : 'en'}>
-        <IconGlobe /> {ui('switchLang')}
-      </button>
-      <a className="pill pointer-events-auto" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">
-        <IconWhatsApp /> {ui('share')}
-      </a>
-    </div>
+    <>
+      {!preview && showNext && (
+        <div className="no-print pointer-events-none fixed bottom-20 right-4 z-40">
+          {nextBtn}
+        </div>
+      )}
+      <div
+        className={`no-print pointer-events-none ${preview ? 'sticky bottom-0 z-20 -mt-14' : 'fixed inset-x-0 bottom-0 z-40'} flex items-center justify-between p-4`}
+        style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+      >
+        <button className="pill pointer-events-auto" onClick={() => setLang(lang === 'en' ? 'te' : 'en')} lang={lang === 'en' ? 'te' : 'en'}>
+          <IconGlobe /> {ui('switchLang')}
+        </button>
+        {preview ? nextBtn : (
+          <a className="pill pointer-events-auto" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">
+            <IconWhatsApp /> {ui('share')}
+          </a>
+        )}
+      </div>
+    </>
   );
 }

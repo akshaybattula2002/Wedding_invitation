@@ -110,7 +110,7 @@ function Dashboard({ onLogout }) {
         {preview && (
           <div className="fixed inset-0 z-50 flex flex-col bg-black/60 p-3">
             <button onClick={() => setPreview(false)} className="mb-2 self-end rounded-lg bg-white px-4 py-1.5 text-sm font-semibold">Close preview ✕</button>
-            <div className="mx-auto w-full max-w-[420px] flex-1 overflow-y-auto rounded-3xl bg-white shadow-2xl">
+            <div className="no-scrollbar mx-auto w-full max-w-[420px] flex-1 overflow-y-auto rounded-3xl bg-white shadow-2xl">
               {/* Unsaved draft rendered with the real components */}
               <SiteProvider previewContent={draft}><Public preview /></SiteProvider>
             </div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSite } from './context/SiteContext.jsx';
 import Envelope from './components/Envelope.jsx';
 import Cover from './components/Cover.jsx';
@@ -10,6 +10,8 @@ export default function Public({ preview = false }) {
   const { content, error, ui } = useSite();
   const [opened, setOpened] = useState(false);
   const [gone, setGone] = useState(false);
+  const [showNext, setShowNext] = useState(false);
+  const mainRef = useRef(null);
   const endedAtClosing = useRef(false);
   const music = useMusic(content?.media?.music?.url);
 
@@ -38,6 +40,42 @@ export default function Public({ preview = false }) {
     return () => io.disconnect();
   }, [gone, stopAtEnd]);
 
+  // Track whether there is a next section below the viewport (and hide floating button on Cover & Closing).
+  useEffect(() => {
+    if (!gone || !mainRef.current) return;
+    const main = mainRef.current;
+    const scroller = preview ? main.closest('.overflow-y-auto') : window;
+    if (!scroller) return;
+
+    const update = () => {
+      const children = [...main.children];
+      const topOffset = preview ? scroller.getBoundingClientRect().top : 0;
+      const pastCover = children[0] ? children[0].getBoundingClientRect().bottom - topOffset < 160 : false;
+      const notAtBottom = preview
+        ? scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 24
+        : window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 24;
+      const hasNext = children.some((el) => el.getBoundingClientRect().top - topOffset > 40);
+      setShowNext(pastCover && notAtBottom && hasNext);
+    };
+
+    update();
+    scroller.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    return () => {
+      scroller.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [gone, preview]);
+
+  const scrollNext = useCallback(() => {
+    const main = mainRef.current;
+    if (!main) return;
+    const scroller = preview ? main.closest('.overflow-y-auto') : null;
+    const topOffset = scroller ? scroller.getBoundingClientRect().top : 0;
+    const next = [...main.children].find((el) => el.getBoundingClientRect().top - topOffset > 40);
+    if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [preview]);
+
   if (error) return <div className="grid min-h-screen place-items-center p-8 text-center">{error}</div>;
   if (!content) return <div className="grid min-h-screen place-items-center bg-[#7a0f14] font-display text-[#e3c370]">{ui('loading')}</div>;
 
@@ -53,8 +91,8 @@ export default function Public({ preview = false }) {
     <div className={preview ? `relative ${gone ? '' : 'h-full overflow-hidden'}` : ''}>
       {!gone && <Envelope open={opened} preview={preview} onOpen={handleOpen} onDone={() => setGone(true)} />}
       {opened && <MusicButton music={music} preview={preview} />}
-      <main>
-        <Cover />
+      <main ref={mainRef}>
+        <Cover onNext={scrollNext} />
         {s.welcome && <Welcome />}
         {s.scratch && <ScratchCard />}
         {s.gallery && <Gallery />}
@@ -64,7 +102,7 @@ export default function Public({ preview = false }) {
         {s.prewedding && <PreWedding />}
         <Closing shareUrl={shareUrl} />
       </main>
-      {!preview && <BottomBar shareUrl={shareUrl} />}
+      {opened && <BottomBar shareUrl={shareUrl} preview={preview} showNext={showNext} onNext={scrollNext} />}
     </div>
   );
 }

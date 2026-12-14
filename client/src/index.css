@@ -22,7 +22,9 @@ html[lang='te'] {
 
 html[lang='te'] .font-script { zoom: .8; line-height: 1.5; }
 html[lang='te'] .font-names { zoom: .72; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--font-body); font-size: 18px; line-height: 1.7; overflow-x: hidden; }
 html[lang='te'] body { line-height: 1.9; font-size: 16px; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }

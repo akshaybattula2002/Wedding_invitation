@@ -28,7 +28,7 @@ function Person({ role, p, t, lang }) {
   );
 }
 
-export default function Cover() {
+export default function Cover({ onNext }) {
   const { content, lang, t, ui } = useSite();
   const { groom, bride } = content.couple;
   const bg = content.media.coverImage || '/cover-bg.jpg';
@@ -57,10 +57,15 @@ export default function Cover() {
         <Person role="groom" p={groom} t={t} lang={lang} />
       </div>
 
-      <a href="#welcome" className="relative z-10 flex flex-col items-center gap-1 text-white/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]" aria-label={ui('scroll')}>
+      <button
+        type="button"
+        onClick={() => (onNext ? onNext() : document.getElementById('welcome')?.scrollIntoView({ behavior: 'smooth' }))}
+        className="relative z-10 flex flex-col items-center gap-1 text-white/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]"
+        aria-label={ui('scroll')}
+      >
         <span className="font-display text-[0.72rem] font-semibold tracking-[0.28em]">{ui('scroll').toUpperCase()}</span>
         <svg className="bob text-gold-light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="m6 9 6 6 6-6" /></svg>
-      </a>
+      </button>
     </header>
   );
 }

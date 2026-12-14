@@ -39,17 +39,50 @@ export function Text({ path, label: l, type = 'text', multiline, placeholder, he
   );
 }
 
-/** English + Telugu side by side */
+/** English + Telugu side by side with one-click translation */
 export function Bi({ path, label: l, multiline, placeholderEn, placeholderTe }) {
-  const { get, set } = useDraft();
+  const { get, set, toast } = useDraft();
+  const [translating, setTranslating] = useState(false);
+  const enVal = get(`${path}.en`) ?? '';
   const Tag = multiline ? 'textarea' : 'input';
   const cls = base + (multiline ? ' min-h-24' : '');
+
+  const translateToTe = async () => {
+    const q = String(enVal).trim();
+    if (!q) return;
+    setTranslating(true);
+    try {
+      const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=te&dt=t&q=${encodeURIComponent(q)}`);
+      if (!res.ok) throw new Error('Translation service unavailable');
+      const data = await res.json();
+      const te = (data?.[0] || []).map((part) => part?.[0] || '').join('').trim();
+      if (!te) throw new Error('Empty translation');
+      set(`${path}.te`, te);
+    } catch {
+      toast('Could not auto-translate right now. You can type or paste Telugu manually.', true);
+    } finally {
+      setTranslating(false);
+    }
+  };
+
   return (
     <div>
-      <span className={label}>{l}</span>
+      <div className="mb-1 flex items-center justify-between gap-2">
+        <span className={label + ' mb-0'}>{l}</span>
+        {enVal.trim() && (
+          <button
+            type="button"
+            onClick={translateToTe}
+            disabled={translating}
+            className="text-[11px] font-medium text-amber-700 underline underline-offset-2 hover:text-amber-900 disabled:opacity-50"
+          >
+            {translating ? 'Translating…' : 'Translate → తెలుగు'}
+          </button>
+        )}
+      </div>
       <div className="grid gap-2 md:grid-cols-2">
         <div>
-          <Tag className={cls} value={get(`${path}.en`) ?? ''} placeholder={placeholderEn || 'English'} onChange={(e) => set(`${path}.en`, e.target.value)} />
+          <Tag className={cls} value={enVal} placeholder={placeholderEn || 'English'} onChange={(e) => set(`${path}.en`, e.target.value)} />
           <span className="text-[11px] text-stone-400">English</span>
         </div>
         <div>
