@@ -76,40 +76,6 @@ export const Events = () => (
   </>
 );
 
-export const Info = () => (
-  <>
-    <Card title="Dress code">
-      <Bi path="dressCode.men.description" label="Men – description" multiline />
-      <Upload path="dressCode.men.image" label="Men – photo (optional)" />
-      <Bi path="dressCode.women.description" label="Women – description" multiline />
-      <Upload path="dressCode.women.image" label="Women – photo (optional)" />
-    </Card>
-    <Card title="Transportation">
-      <Bi path="transport.description" label="Information" multiline />
-      <Bi path="transport.pickup" label="Pickup details" />
-      <Bi path="transport.drop" label="Drop details" />
-    </Card>
-    <Card title="Accommodation">
-      <Bi path="accommodation.description" label="Introduction" multiline />
-      <List path="accommodation.hotels" title="Hotel" addLabel="Add hotel"
-        newItem={{ name: { en: '', te: '' }, details: { en: '', te: '' }, contact: '', link: '' }}
-        render={(p) => (
-          <>
-            <Bi path={`${p}.name`} label="Hotel name" />
-            <Bi path={`${p}.details`} label="Booking details" multiline />
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Text path={`${p}.contact`} label="Contact phone" placeholder="+91 …" />
-              <Text path={`${p}.link`} label="Booking link (optional)" placeholder="https://…" />
-            </div>
-          </>
-        )} />
-    </Card>
-    <Card title="Gift section">
-      <Bi path="gift.message" label="Gift message" multiline />
-    </Card>
-  </>
-);
-
 export const Media = () => (
   <>
     <Card title="Cover & sharing images">
@@ -149,8 +115,7 @@ export const Theme = () => (
 );
 const UI_SECTIONS = {
   welcome: 'Welcome message', scratch: 'Scratch to reveal / date', gallery: 'Photo gallery', countdown: 'Countdown',
-  timeline: 'Program timeline', venue: 'Venue & map', dressCode: 'Dress code', prewedding: 'Pre-wedding events',
-  transport: 'Transportation', accommodation: 'Accommodation', gift: 'Gift', rsvp: 'RSVP form',
+  timeline: 'Program timeline', venue: 'Venue & map', prewedding: 'Pre-wedding events', rsvp: 'RSVP form',
 };
 
 export const Labels = () => (

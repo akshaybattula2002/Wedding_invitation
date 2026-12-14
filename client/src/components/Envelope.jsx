@@ -2,47 +2,63 @@ import { motion } from 'framer-motion';
 import { useSite } from '../context/SiteContext.jsx';
 
 const curtain = {
-  backgroundColor: '#7a0f14',
+  backgroundColor: '#761216',
   backgroundImage:
-    'repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 6px, rgba(255,255,255,.04) 6px 14px, rgba(0,0,0,.14) 14px 26px), linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.35))',
+    'repeating-linear-gradient(90deg, rgba(25,2,4,.36) 0 12px, rgba(168,38,42,.22) 12px 32px, rgba(25,2,4,.26) 32px 48px, rgba(255,255,255,.045) 48px 62px), radial-gradient(ellipse at 50% 45%, rgba(165,36,40,.28), rgba(20,2,4,.55))',
 };
 
-/** Opening screen: two burgundy curtains with a wax seal. Tapping parts the curtains. */
-export default function Envelope({ open, onOpen, onDone }) {
-  const { ui, content, t } = useSite();
-  const names = `${t(content.couple.bride.name)} & ${t(content.couple.groom.name)}`;
-  const ease = [0.7, 0, 0.2, 1];
+/** Opening screen: burgundy pleated curtains with an embossed wax seal. Tapping parts the curtains. */
+export default function Envelope({ open, preview = false, onOpen, onDone }) {
+  const { ui } = useSite();
+  const ease = [0.72, 0, 0.2, 1];
 
   return (
-    <div className="envelope fixed inset-0 z-[60] overflow-hidden" style={{ pointerEvents: open ? 'none' : 'auto' }}>
+    <div
+      className={`envelope ${preview ? 'absolute inset-0 z-30' : 'fixed inset-0 z-[60]'} overflow-hidden`}
+      style={{ pointerEvents: open ? 'none' : 'auto' }}
+    >
+      {/* Warm ivory reveal behind the parting curtains before the navy cover fades into view */}
+      <motion.div
+        className="absolute inset-0 bg-[#f6f3ec]"
+        initial={{ opacity: 1 }}
+        animate={{ opacity: open ? 0 : 1 }}
+        transition={{ duration: 0.75, delay: open ? 0.95 : 0, ease: 'easeOut' }}
+      />
+
       {['left', 'right'].map((side) => (
         <motion.div
           key={side}
-          className="absolute top-0 h-full w-1/2"
-          style={{ ...curtain, [side]: 0, borderRight: side === 'left' ? '2px solid #e3c370' : 0, borderLeft: side === 'right' ? '2px solid #e3c370' : 0 }}
-          animate={{ x: open ? (side === 'left' ? '-102%' : '102%') : 0 }}
-          transition={{ duration: 1.7, delay: open ? 0.35 : 0, ease }}
+          className="absolute top-0 h-full w-1/2 shadow-[0_0_40px_rgba(0,0,0,.55)]"
+          style={{ ...curtain, [side]: 0 }}
+          animate={{ x: open ? (side === 'left' ? '-103%' : '103%') : 0 }}
+          transition={{ duration: 1.55, delay: open ? 0.25 : 0, ease }}
           onAnimationComplete={() => open && side === 'left' && onDone()}
         />
       ))}
 
       <motion.div
-        className="absolute inset-0 flex flex-col items-center justify-center gap-6"
-        animate={{ opacity: open ? 0 : 1, scale: open ? 1.25 : 1 }}
-        transition={{ duration: 0.6 }}
+        className="absolute inset-0 flex items-center justify-center"
+        animate={{ opacity: open ? 0 : 1, scale: open ? 0.92 : 1 }}
+        transition={{ duration: 0.45, ease: 'easeOut' }}
       >
-        <p className="font-names text-4xl text-gold-light drop-shadow sm:text-5xl">{names}</p>
         <button
           onClick={onOpen}
           aria-label={ui('tapToOpen')}
-          className="relative grid h-32 w-32 place-items-center rounded-full text-center sm:h-36 sm:w-36"
+          className="group relative grid h-36 w-36 place-items-center rounded-full text-center transition-transform duration-300 hover:scale-[1.03] active:scale-95 sm:h-40 sm:w-40"
           style={{
-            background: 'radial-gradient(circle at 35% 30%, #c0392b, #8e1a1a 55%, #5c0d0d)',
-            boxShadow: '0 10px 30px rgba(0,0,0,.55), inset 0 0 0 5px rgba(0,0,0,.18), inset 0 0 0 7px rgba(227,195,112,.35)',
+            background: 'radial-gradient(circle at 38% 32%, #b94a40 0%, #922822 52%, #681313 100%)',
+            boxShadow:
+              '0 18px 40px rgba(0,0,0,.62), 0 4px 12px rgba(0,0,0,.45), inset 0 2px 6px rgba(255,215,195,.2), inset 0 -4px 10px rgba(30,0,0,.45)',
           }}
         >
-          <span className="absolute inset-0 animate-ping rounded-full border border-gold-light/50" aria-hidden="true" />
-          <span className="px-4 font-display text-[.78rem] leading-snug tracking-wide text-gold-light">{ui('tapToOpen')}</span>
+          <span
+            className="pointer-events-none absolute inset-[10px] rounded-full border border-[#f2dec0]/40"
+            style={{ boxShadow: 'inset 0 1px 3px rgba(0,0,0,.35)' }}
+            aria-hidden="true"
+          />
+          <span className="relative px-4 font-display text-[0.72rem] uppercase leading-snug tracking-[0.18em] text-[#f5e6cc] drop-shadow-[0_1px_2px_rgba(0,0,0,.5)]">
+            {ui('tapToOpen')}
+          </span>
         </button>
       </motion.div>
     </div>

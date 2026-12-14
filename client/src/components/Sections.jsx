@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useSite } from '../context/SiteContext.jsx';
-import { HEADER, fmtDate, fmtTime, groupByDate, mapEmbedSrc, mapOpenLink, pad, safeUrl, targetMs } from '../lib/format.js';
+import { HEADER, fmtDate, fmtTime, groupByDate, mapEmbedSrc, mapOpenLink, pad, targetMs } from '../lib/format.js';
 import {
-  Divider, Heart, IconBed, IconBus, IconClock, IconGift, IconPin, IconShirt, IconSparkle, IconPrint, IconWhatsApp,
+  Divider, Heart, IconClock, IconPin, IconSparkle, IconPrint, IconWhatsApp,
   Reveal, Section, SectionTitle, Vine,
 } from './Ornaments.jsx';
 
@@ -188,89 +188,6 @@ export function Venue() {
             <IconPin /> {ui('openMaps')}
           </a>
         </div>
-      </Reveal>
-    </Section>
-  );
-}
-
-/* ---------- Dress code ---------- */
-export function DressCode() {
-  const { content, ui, t } = useSite();
-  const dc = content.dressCode;
-  return (
-    <Section id="dresscode">
-      <SectionTitle icon={<IconShirt />}>{ui('dressCode')}</SectionTitle>
-      <div className="grid gap-8 sm:grid-cols-2">
-        {[['men', dc.men], ['women', dc.women]].map(([k, d]) => (
-          <Reveal key={k} className="text-center">
-            {d.image && <img src={d.image} alt={ui(k)} className="mx-auto mb-4 aspect-[3/4] w-full max-w-[16rem] rounded-2xl object-cover shadow-lg" loading="lazy" />}
-            <h3 className="font-script text-4xl text-gold">{ui(k)}</h3>
-            <p className="mt-1 font-body italic text-ink/80">{t(d.description)}</p>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
-/* ---------- Transportation ---------- */
-export function Transport() {
-  const { content, ui, t } = useSite();
-  const tr_ = content.transport;
-  return (
-    <Section id="transport">
-      <Reveal>
-        <SectionTitle icon={<IconBus />}>{ui('transport')}</SectionTitle>
-        <div className="space-y-1 text-center font-body text-lg italic text-ink/80">
-          <p>{t(tr_.description)}</p>
-          {t(tr_.pickup) && <p>{t(tr_.pickup)}</p>}
-          {t(tr_.drop) && <p>{t(tr_.drop)}</p>}
-        </div>
-      </Reveal>
-    </Section>
-  );
-}
-
-/* ---------- Accommodation ---------- */
-export function Accommodation() {
-  const { content, ui, t } = useSite();
-  const a = content.accommodation;
-  return (
-    <Section id="accommodation" tone="deep">
-      <Reveal>
-        <SectionTitle icon={<IconBed />}>{ui('accommodation')}</SectionTitle>
-        <p className="text-center font-body text-lg italic text-ink/80">{t(a.description)}</p>
-        <div className="mt-6 space-y-4">
-          {a.hotels.map((h) => {
-            const link = safeUrl(h.link);
-            const tel = String(h.contact || '').replace(/[^\d+]/g, '');
-            return (
-              <div key={h.id || h.name.en} className="rounded-2xl bg-[#fffdf8] p-5 text-center shadow-[0_10px_28px_rgba(90,65,20,.14)]">
-                <p className="font-display text-lg font-semibold">{t(h.name)}</p>
-                <p className="font-body italic text-ink/75">{t(h.details)}</p>
-                {(tel || link) && (
-                  <div className="mt-3 flex flex-wrap justify-center gap-2">
-                    {tel && <a className="pill" href={`tel:${tel}`}>{ui('contact')}: {h.contact}</a>}
-                    {link && <a className="pill" href={link} target="_blank" rel="noopener noreferrer">{ui('book')}</a>}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </Reveal>
-    </Section>
-  );
-}
-
-/* ---------- Gift ---------- */
-export function Gift() {
-  const { content, ui, t } = useSite();
-  return (
-    <Section id="gift">
-      <Reveal>
-        <SectionTitle icon={<IconGift />}>{ui('gift')}</SectionTitle>
-        <p className="text-center font-body text-xl italic text-ink/80">{t(content.gift.message)}</p>
       </Reveal>
     </Section>
   );

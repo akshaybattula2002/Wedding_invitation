@@ -51,41 +51,81 @@ export const Reveal = ({ children, delay = 0, className = '' }) => (
 );
 
 export const Chandelier = ({ className = '', style }) => (
-  <svg viewBox="0 0 120 230" className={className} style={style} fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
-    <line x1="60" y1="0" x2="60" y2="52" />
-    <circle cx="60" cy="56" r="5" fill="currentColor" fillOpacity=".5" />
-    <path d="M60 60 C38 60 16 78 10 112 M60 60 C82 60 104 78 110 112" />
-    <path d="M60 60 L60 118" />
-    <path d="M18 112 Q60 150 102 112" />
-    {[10, 35, 60, 85, 110].map((x, i) => {
-      const y = i === 2 ? 118 : i % 2 ? 128 : 112;
+  <svg viewBox="0 0 220 210" className={className} style={style} fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="#ffe7a3" stopOpacity=".85" />
+        <stop offset="100%" stopColor="#ffe7a3" stopOpacity="0" />
+      </radialGradient>
+    </defs>
+    {/* beaded fairy-light strands across the top */}
+    {[14, 30, 48, 68, 152, 172, 190, 206].map((x, i) => (
+      <g key={x} opacity=".5">
+        <line x1={x} y1="0" x2={x} y2={48 + (i % 3) * 22} strokeDasharray="1 5" strokeLinecap="round" />
+        <circle cx={x} cy={50 + (i % 3) * 22} r="1.5" fill="#ffe49e" stroke="none" />
+      </g>
+    ))}
+    {/* central chain & crown */}
+    <line x1="110" y1="0" x2="110" y2="38" strokeWidth="1.6" />
+    <circle cx="110" cy="42" r="5" fill="currentColor" fillOpacity=".45" />
+    {/* upper & lower tiers */}
+    <path d="M110 46 C82 46 62 66 56 92 M110 46 C138 46 158 66 164 92" />
+    <path d="M110 46 C64 52 34 80 28 118 M110 46 C156 52 186 80 192 118" />
+    <path d="M110 46 L110 126" />
+    <path d="M56 92 Q110 124 164 92" />
+    <path d="M28 118 Q110 162 192 118" />
+    {[28, 56, 82, 110, 138, 164, 192].map((x, i) => {
+      const y = i === 3 ? 126 : i === 1 || i === 5 ? 92 : i === 2 || i === 4 ? 132 : 118;
       return (
         <g key={x}>
-          <line x1={x} y1={y} x2={x} y2={y + 16} />
-          <rect x={x - 3} y={y - 22} width="6" height="22" fill="currentColor" fillOpacity=".25" />
-          <ellipse cx={x} cy={y - 28} rx="2.6" ry="5" fill="#ffd98a" stroke="none" style={{ animation: `flicker ${2 + i * 0.3}s ease-in-out infinite` }} />
+          <circle cx={x} cy={y - 24} r="10" fill="url(#glow)" stroke="none" />
+          <rect x={x - 2.5} y={y - 18} width="5" height="18" fill="currentColor" fillOpacity=".28" />
+          <ellipse cx={x} cy={y - 24} rx="2.3" ry="4.5" fill="#ffe194" stroke="none" style={{ animation: `flicker ${2 + i * 0.25}s ease-in-out infinite` }} />
         </g>
       );
     })}
-    {[22, 42, 60, 78, 98].map((x, i) => (
-      <path key={x} d={`M${x} ${135 + (i % 2) * 6} l-3 12 l3 10 l3 -10 z`} fill="currentColor" fillOpacity=".35" />
+    {[42, 68, 92, 110, 128, 152, 178].map((x, i) => (
+      <path key={x} d={`M${x} ${140 + (i % 2) * 8} l-2.5 11 l2.5 9 l2.5 -9 z`} fill="currentColor" fillOpacity=".4" />
     ))}
   </svg>
 );
 
-/** Botanical corner: deep-green leaves with cream blossoms */
+export const Lantern = ({ className = '', style }) => (
+  <svg viewBox="0 0 64 140" className={className} style={style} fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+    <defs>
+      <radialGradient id="lglow" cx="50%" cy="58%" r="50%">
+        <stop offset="0%" stopColor="#ffdfa0" stopOpacity=".8" />
+        <stop offset="100%" stopColor="#ffdfa0" stopOpacity="0" />
+      </radialGradient>
+    </defs>
+    <line x1="32" y1="0" x2="32" y2="38" />
+    <path d="M22 48 L32 38 L42 48 Z" fill="currentColor" fillOpacity=".35" />
+    <rect x="20" y="48" width="24" height="38" rx="4" fill="#ffb84d" fillOpacity=".22" />
+    <circle cx="32" cy="67" r="24" fill="url(#lglow)" stroke="none" />
+    <ellipse cx="32" cy="67" rx="4" ry="8" fill="#ffe6a8" stroke="none" style={{ animation: 'flicker 2.6s ease-in-out infinite' }} />
+    <path d="M22 86 L32 95 L42 86" />
+  </svg>
+);
+
+/** Botanical corner: deep-green leaves with cream blossoms & warm lantern glow */
 export const Florals = ({ flip = false, className = '' }) => {
   const leaves = [[20, 170, 38, 12, -50], [50, 150, 40, 12, -25], [80, 170, 36, 11, -70], [34, 120, 34, 10, -80], [100, 140, 32, 10, -35], [14, 90, 30, 9, -95], [62, 185, 34, 10, -5]];
   const blooms = [[30, 150, 13], [58, 168, 11], [78, 140, 10], [20, 118, 9], [95, 172, 9], [48, 128, 8]];
   return (
-    <svg viewBox="0 0 130 200" className={className} style={flip ? { transform: 'scaleX(-1)' } : undefined} aria-hidden="true">
-      {leaves.map(([cx, cy, rx, ry, r], i) => <ellipse key={i} cx={cx} cy={cy} rx={rx} ry={ry} transform={`rotate(${r} ${cx} ${cy})`} fill={i % 2 ? '#2f4a37' : '#3b5a43'} opacity=".95" />)}
+    <svg viewBox="0 0 135 200" className={className} style={flip ? { transform: 'scaleX(-1)' } : undefined} aria-hidden="true">
+      {leaves.map(([cx, cy, rx, ry, r], i) => <ellipse key={i} cx={cx} cy={cy} rx={rx} ry={ry} transform={`rotate(${r} ${cx} ${cy})`} fill={i % 2 ? '#2c4734' : '#3a5a42'} opacity=".95" />)}
       {blooms.map(([cx, cy, r], i) => (
         <g key={i}>
           <circle cx={cx} cy={cy} r={r} fill="#f6f1e4" />
-          <circle cx={cx} cy={cy} r={r * 0.4} fill="#e3c370" opacity=".8" />
+          <circle cx={cx} cy={cy} r={r * 0.4} fill="#e3c370" opacity=".85" />
         </g>
       ))}
+      {/* small warm lantern nestled in the flowers */}
+      <g transform="translate(86, 148)">
+        <circle cx="14" cy="18" r="18" fill="#ffd98a" opacity=".24" />
+        <rect x="6" y="6" width="16" height="24" rx="3" stroke="#e3c370" strokeWidth="1.2" fill="#ffb84d" fillOpacity=".35" />
+        <ellipse cx="14" cy="18" rx="2.5" ry="5" fill="#fff0b8" />
+      </g>
     </svg>
   );
 };

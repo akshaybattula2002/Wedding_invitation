@@ -41,7 +41,7 @@ export const defaultContent = {
 
   messages: {
     invitation: b(
-      'We are honored to welcome you to the wedding of',
+      'We are honored to welcome you to the Wedding ceremony of',
       'మా వివాహ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము'
     ),
     welcome: b(
@@ -94,49 +94,6 @@ export const defaultContent = {
     ],
   },
 
-  dressCode: {
-    men: {
-      description: b('Suit or traditional formal wear.', 'సూట్ లేదా సాంప్రదాయ వస్త్రధారణ.'),
-      image: '',
-    },
-    women: {
-      description: b('Elegant formal attire in pastel or jewel tones.', 'పాస్టెల్ లేదా రత్న వర్ణాలలో సొగసైన సాంప్రదాయ వస్త్రధారణ.'),
-      image: '',
-    },
-  },
-
-  transport: {
-    description: b(
-      'Shuttle service will be available from the city centre to the venue.',
-      'నగర కేంద్రం నుండి వేదికకు షటిల్ సేవ అందుబాటులో ఉంటుంది.'
-    ),
-    pickup: b('Pickup: Central Station at 9:00 AM.', 'పికప్: సెంట్రల్ స్టేషన్ వద్ద ఉదయం 9:00కి.'),
-    drop: b('Drop: Back to the city centre after the reception.', 'డ్రాప్: రిసెప్షన్ తర్వాత నగర కేంద్రానికి.'),
-  },
-
-  accommodation: {
-    description: b(
-      'Special rates are available for our guests. Please mention the wedding code when booking.',
-      'మా అతిథుల కోసం ప్రత్యేక ధరలు అందుబాటులో ఉన్నాయి. బుక్ చేసేటప్పుడు వివాహ కోడ్ తెలియజేయండి.'
-    ),
-    hotels: [
-      {
-        id: 'h1',
-        name: b('Hotel Royal Residency', 'హోటల్ రాయల్ రెసిడెన్సీ'),
-        details: b('5 mins from the venue. Booking code: WEDDING2027', 'వేదికకు 5 నిమిషాల దూరం. బుకింగ్ కోడ్: WEDDING2027'),
-        contact: '+91 90000 00000',
-        link: '',
-      },
-    ],
-  },
-
-  gift: {
-    message: b(
-      'Your love, blessings, and presence are the greatest gifts we could ever ask for.',
-      'మీ ప్రేమ, ఆశీర్వాదాలు, మీ రాక – ఇవే మాకు గొప్ప కానుకలు.'
-    ),
-  },
-
   rsvp: {
     enabled: true,
     deadline: '', // YYYY-MM-DD, empty = no deadline
@@ -166,7 +123,6 @@ export const defaultContent = {
 
   sections: {
     welcome: true, scratch: true, gallery: true, countdown: true, timeline: true,
-    venue: true, dressCode: true, prewedding: true, transport: true,
-    accommodation: true, gift: true, rsvp: true,
+    venue: true, prewedding: true, rsvp: true,
   },
 };

@@ -5,18 +5,19 @@ import Cover from './components/Cover.jsx';
 import ScratchCard from './components/ScratchCard.jsx';
 import Rsvp from './components/Rsvp.jsx';
 import { BottomBar, MusicButton, useMusic } from './components/Controls.jsx';
-import { Accommodation, Closing, Countdown, DressCode, Gallery, Gift, PreWedding, Timeline, Transport, Venue, Welcome } from './components/Sections.jsx';
+import { Closing, Countdown, Gallery, PreWedding, Timeline, Venue, Welcome } from './components/Sections.jsx';
 
 export default function Public({ preview = false }) {
   const { content, error, ui } = useSite();
-  const [opened, setOpened] = useState(preview);
-  const [gone, setGone] = useState(preview);
+  const [opened, setOpened] = useState(false);
+  const [gone, setGone] = useState(false);
   const music = useMusic(content?.media?.music?.url);
 
   useEffect(() => {
+    if (preview) return;
     document.body.style.overflow = gone ? '' : 'hidden';
     return () => { document.body.style.overflow = ''; };
-  }, [gone]);
+  }, [gone, preview]);
 
   if (error) return <div className="grid min-h-screen place-items-center p-8 text-center">{error}</div>;
   if (!content) return <div className="grid min-h-screen place-items-center bg-[#7a0f14] font-display text-[#e3c370]">{ui('loading')}</div>;
@@ -24,13 +25,13 @@ export default function Public({ preview = false }) {
   const s = content.sections;
   const shareUrl = preview ? '' : window.location.origin + '/';
   const handleOpen = () => {
-    if (content.media.music.autoplay !== false) music.play();
+    if (!preview && content.media.music.autoplay !== false) music.play();
     setOpened(true);
   };
 
   return (
-    <>
-      {!gone && <Envelope open={opened} onOpen={handleOpen} onDone={() => setGone(true)} />}
+    <div className={preview ? `relative ${gone ? '' : 'h-full overflow-hidden'}` : ''}>
+      {!gone && <Envelope open={opened} preview={preview} onOpen={handleOpen} onDone={() => setGone(true)} />}
       {!preview && <MusicButton music={music} />}
       <main>
         <Cover />
@@ -40,15 +41,11 @@ export default function Public({ preview = false }) {
         {s.countdown && <Countdown />}
         {s.timeline && <Timeline />}
         {s.venue && <Venue />}
-        {s.dressCode && <DressCode />}
         {s.prewedding && <PreWedding />}
-        {s.transport && <Transport />}
-        {s.accommodation && <Accommodation />}
-        {s.gift && <Gift />}
         {s.rsvp && <Rsvp />}
         <Closing shareUrl={shareUrl} />
       </main>
       {!preview && <BottomBar shareUrl={shareUrl} />}
-    </>
+    </div>
   );
 }

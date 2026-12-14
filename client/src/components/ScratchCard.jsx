@@ -12,6 +12,7 @@ export default function ScratchCard() {
   const wrap = useRef(null);
   const canvas = useRef(null);
   const drawing = useRef(false);
+  const lastPt = useRef(null);
   const moves = useRef(0);
   const [revealed, setRevealed] = useState(false);
 
@@ -51,21 +52,34 @@ export default function ScratchCard() {
     const c = canvas.current;
     const r = c.getBoundingClientRect();
     const dpr = c.width / r.width;
+    const x = (e.clientX - r.left) * dpr;
+    const y = (e.clientY - r.top) * dpr;
     const ctx = c.getContext('2d');
     ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 48 * dpr;
     ctx.beginPath();
-    ctx.arc((e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr, 24 * dpr, 0, Math.PI * 2);
-    ctx.fill();
+    if (lastPt.current) {
+      ctx.moveTo(lastPt.current.x, lastPt.current.y);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    } else {
+      ctx.arc(x, y, 24 * dpr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    lastPt.current = { x, y };
     if (++moves.current % 6 === 0) {
       const { data } = ctx.getImageData(0, 0, c.width, c.height);
       let clear = 0, total = 0;
       for (let i = 3; i < data.length; i += 4 * 40) { total++; if (data[i] < 20) clear++; }
-      if (clear / total > 0.45) setRevealed(true);
+      if (clear / total > 0.38) setRevealed(true);
     }
   };
 
   return (
-    <Section id="date" tone="deep">
+    <Section id="date" tone="deep" className="overflow-hidden">
+      {revealed && <Confetti />}
       <Reveal>
         <div className="mb-8 text-center">
           <h2 className="font-script text-[2.4rem] text-gold sm:text-5xl">{revealed ? ui('foreverBegins') : ui('scratchTitle')}</h2>
@@ -74,8 +88,7 @@ export default function ScratchCard() {
       </Reveal>
 
       <div className="relative">
-        {revealed && <Confetti />}
-        <div ref={wrap} className="relative mx-auto h-44 w-full max-w-md select-none">
+        <div ref={wrap} className="relative mx-auto h-52 w-full max-w-md select-none sm:h-56">
           <motion.div
             className="absolute inset-0 grid place-items-center rounded-2xl bg-[#fffdf8] px-4 text-center shadow-[0_14px_40px_rgba(120,90,30,.2)]"
             animate={revealed ? { scale: [0.96, 1] } : {}}
@@ -92,10 +105,10 @@ export default function ScratchCard() {
               ref={canvas}
               className="absolute inset-0 h-full w-full cursor-grab rounded-2xl shadow-[0_14px_40px_rgba(120,90,30,.25)]"
               style={{ touchAction: 'none' }}
-              onPointerDown={(e) => { drawing.current = true; e.currentTarget.setPointerCapture(e.pointerId); scratch(e); }}
+              onPointerDown={(e) => { drawing.current = true; lastPt.current = null; e.currentTarget.setPointerCapture(e.pointerId); scratch(e); }}
               onPointerMove={scratch}
-              onPointerUp={() => (drawing.current = false)}
-              onPointerCancel={() => (drawing.current = false)}
+              onPointerUp={() => { drawing.current = false; lastPt.current = null; }}
+              onPointerCancel={() => { drawing.current = false; lastPt.current = null; }}
               role="img"
               aria-label={ui('scratchTitle')}
             />
