@@ -121,6 +121,11 @@ export function Upload({ path, label: l, kind = 'image', onUploaded, compact }) 
       {path && (
         <input className={base + ' mt-2 text-xs'} placeholder="…or paste a URL" value={url || ''} onChange={(e) => set(path, e.target.value)} />
       )}
+      {kind === 'audio' && /open\.spotify\.com|youtu\.be|youtube\.com/i.test(url || '') && (
+        <p className="mt-1.5 text-xs text-amber-700">
+          Spotify/YouTube webpage links cannot play as background audio. Upload an MP3/M4A file above or paste a direct audio file URL.
+        </p>
+      )}
     </div>
   );
 }

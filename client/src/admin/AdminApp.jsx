@@ -3,7 +3,7 @@ import { api } from '../lib/api.js';
 import { SiteProvider } from '../context/SiteContext.jsx';
 import Public from '../Public.jsx';
 import { DraftProvider, getValue, setIn } from './fields.jsx';
-import { Account, Couple, Events, Labels, Media, Messages, Rsvp, Theme, Wedding } from './tabs.jsx';
+import { Account, Couple, Events, Labels, Media, Messages, Theme, Wedding } from './tabs.jsx';
 
 const TABS = [
   ['couple', '💑 Bride & Groom', Couple],
@@ -13,7 +13,6 @@ const TABS = [
   ['media', '🖼️ Photos & Music', Media],
   ['theme', '🎨 Colours & Sections', Theme],
   ['labels', '🔤 Headings & Labels', Labels],
-  ['rsvp', '📝 RSVP', Rsvp],
   ['account', '🔒 Account', Account],
 ];
 

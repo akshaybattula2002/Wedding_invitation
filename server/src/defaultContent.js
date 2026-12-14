@@ -88,18 +88,10 @@ export const defaultContent = {
       },
     ],
     prewedding: [
-      { id: 'w1', date: '2027-02-19', time: '10:00', title: b('Haldi', 'హల్దీ'), description: b(''), location: b("At Bride's House", 'వధువు ఇంటి వద్ద') },
-      { id: 'w2', date: '2027-02-19', time: '17:00', title: b('Mehendi', 'మెహందీ'), description: b(''), location: b("At Bride's House", 'వధువు ఇంటి వద్ద') },
-      { id: 'w3', date: '2027-02-20', time: '19:00', title: b('Sangeet', 'సంగీత్'), description: b(''), location: b('At the Venue', 'వేదిక వద్ద') },
+      { id: 'w1', date: '2027-02-19', time: '10:00', title: b('Haldi', 'హల్దీ'), description: b(''), location: b("At Bride's House", 'వధువు ఇంటి వద్ద'), mapsLink: '', mapsEmbed: '' },
+      { id: 'w2', date: '2027-02-19', time: '17:00', title: b('Mehendi', 'మెహందీ'), description: b(''), location: b("At Bride's House", 'వధువు ఇంటి వద్ద'), mapsLink: '', mapsEmbed: '' },
+      { id: 'w3', date: '2027-02-20', time: '19:00', title: b('Sangeet', 'సంగీత్'), description: b(''), location: b('At the Venue', 'వేదిక వద్ద'), mapsLink: '', mapsEmbed: '' },
     ],
-  },
-
-  rsvp: {
-    enabled: true,
-    deadline: '', // YYYY-MM-DD, empty = no deadline
-    maxGuests: 10,
-    askEmail: true,
-    intro: b('Kindly let us know if you can join us.', 'మీరు హాజరు కాగలరో లేదో దయచేసి తెలియజేయండి.'),
   },
 
   media: {
@@ -123,6 +115,6 @@ export const defaultContent = {
 
   sections: {
     welcome: true, scratch: true, gallery: true, countdown: true, timeline: true,
-    venue: true, prewedding: true, rsvp: true,
+    venue: true, prewedding: true,
   },
 };

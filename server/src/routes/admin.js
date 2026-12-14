@@ -4,7 +4,6 @@ import multer from 'multer';
 import rateLimit from 'express-rate-limit';
 import Admin from '../models/Admin.js';
 import Content from '../models/Content.js';
-import Rsvp from '../models/Rsvp.js';
 import { COOKIE, cookieOptions, requireAdmin, signToken } from '../middleware/auth.js';
 import { defaultContent } from '../defaultContent.js';
 import { deepMerge } from '../utils/merge.js';
@@ -106,53 +105,6 @@ router.post('/upload', requireAdmin, (req, res, next) => {
       next(e);
     }
   });
-});
-
-/* ---------- RSVPs ---------- */
-router.get('/rsvps', requireAdmin, async (_req, res, next) => {
-  try {
-    const items = await Rsvp.find().sort({ createdAt: -1 }).limit(2000).lean();
-    const attending = items.filter((r) => r.attending === 'yes');
-    res.json({
-      items,
-      summary: {
-        responses: items.length,
-        attending: attending.length,
-        declined: items.length - attending.length,
-        totalGuests: attending.reduce((n, r) => n + (r.guests || 0), 0),
-      },
-    });
-  } catch (e) {
-    next(e);
-  }
-});
-
-const csvCell = (v) => {
-  let s = String(v ?? '');
-  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; // neutralise spreadsheet formula injection
-  return `"${s.replace(/"/g, '""')}"`;
-};
-
-router.get('/rsvps.csv', requireAdmin, async (_req, res, next) => {
-  try {
-    const items = await Rsvp.find().sort({ createdAt: -1 }).lean();
-    const rows = [['Name', 'Email', 'Attending', 'Guests', 'Message', 'Language', 'Submitted']];
-    items.forEach((r) => rows.push([r.name, r.email, r.attending, r.guests, r.message, r.language, r.createdAt.toISOString()]));
-    res.set('Content-Type', 'text/csv; charset=utf-8');
-    res.set('Content-Disposition', 'attachment; filename="rsvps.csv"');
-    res.send('\ufeff' + rows.map((r) => r.map(csvCell).join(',')).join('\n'));
-  } catch (e) {
-    next(e);
-  }
-});
-
-router.delete('/rsvps/:id', requireAdmin, async (req, res, next) => {
-  try {
-    await Rsvp.findByIdAndDelete(req.params.id);
-    res.json({ ok: true });
-  } catch (e) {
-    next(e);
-  }
 });
 
 export default router;

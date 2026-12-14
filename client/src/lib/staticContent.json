@@ -155,26 +155,18 @@
         "location": {
           "en": "At Bride's House, 203, Phase 7, Bldg No 8, Sonam Pooja CHS, New Golden Nest, Bhayander East, Thane 401105",
           "te": "వధువు నివాసంలో, 203, ఫేజ్ 7, బిల్డింగ్ నం. 8, సోనం పూజా సీహెచ్‌ఎస్ (Sonam Pooja CHS), న్యూ గోల్డెన్ నెస్ట్, భయందర్ ఈస్ట్, థానే 401105"
-        }
+        },
+        "mapsLink": "https://maps.app.goo.gl/N4w4cVmQQQzK7M3C9",
+        "mapsEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3765.6088089399827!2d72.85762867498305!3d19.299370781951804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b1a60572a929%3A0x873be27eb187ad56!2sSonam%20Pooja%20Building%20No%207%20Phase%207%20New%20Golden%20Nest!5e0!3m2!1sen!2sin!4v1797273213335!5m2!1sen!2sin"
       }
     ]
-  },
-  "rsvp": {
-    "enabled": true,
-    "deadline": "",
-    "maxGuests": 10,
-    "askEmail": true,
-    "intro": {
-      "en": "Kindly let us know if you can join us.",
-      "te": "మీరు హాజరు కాగలరో లేదో దయచేసి తెలియజేయండి."
-    }
   },
   "media": {
     "coverImage": "",
     "ogImage": "",
     "gallery": [],
     "music": {
-      "url": "https://open.spotify.com/track/5oobswwfJf2mrJC2DvLNP5?si=9SsEYxghQyyt_hCU859lqQ&utm_source=native-share-menu&nd=1&dlsi=317b89a8bcea4aa6",
+      "url": "/uploads/1797272468493-4a18ce47e6c7.mp3",
       "autoplay": true
     }
   },
@@ -195,7 +187,6 @@
     "countdown": true,
     "timeline": true,
     "venue": true,
-    "prewedding": true,
-    "rsvp": true
+    "prewedding": true
   }
 }

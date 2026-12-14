@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useSite } from '../context/SiteContext.jsx';
-import { HEADER, fmtDate, fmtTime, groupByDate, mapEmbedSrc, mapOpenLink, pad, targetMs } from '../lib/format.js';
+import { HEADER, eventMapEmbedSrc, eventMapOpenLink, fmtDate, fmtTime, groupByDate, hasEventMap, mapEmbedSrc, mapOpenLink, pad, targetMs } from '../lib/format.js';
 import {
   Divider, Heart, IconClock, IconPin, IconSparkle, IconPrint, IconWhatsApp,
   Reveal, Section, SectionTitle, Vine,
@@ -122,7 +122,7 @@ export function Countdown() {
 
 /* ---------- Date-grouped event list (used by Timeline & Pre-wedding) ---------- */
 function EventList({ events, showDescription = true }) {
-  const { lang, t } = useSite();
+  const { lang, t, ui } = useSite();
   return groupByDate(events).map((g) => (
     <Reveal key={g.date} className="mb-9">
       <div className="mb-4 flex items-center gap-3 text-gold">
@@ -134,10 +134,27 @@ function EventList({ events, showDescription = true }) {
         {g.items.map((e) => (
           <li key={e.id || e.title.en + e.time} className="flex gap-4">
             <span className="w-24 shrink-0 pt-0.5 text-right font-display text-sm text-gold">{fmtTime(e.time, lang)}</span>
-            <div className="border-l-2 border-gold/50 pl-4">
+            <div className="min-w-0 flex-1 border-l-2 border-gold/50 pl-4">
               <p className="font-display text-lg font-semibold leading-snug text-ink">{t(e.title)}</p>
               {showDescription && t(e.description) && <p className="font-body italic text-ink/75">{t(e.description)}</p>}
               {t(e.location) && <p className="font-body italic text-ink/75">{t(e.location)}</p>}
+              {hasEventMap(e) && (
+                <div className="mt-3 space-y-2.5">
+                  <div className="overflow-hidden rounded-xl border border-gold/30 shadow-[0_10px_24px_rgba(90,65,20,.16)]">
+                    <iframe
+                      title={`${t(e.title)} – ${t(e.location)}`}
+                      src={eventMapEmbedSrc(e, lang)}
+                      className="block h-48 w-full border-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                    />
+                  </div>
+                  <a href={eventMapOpenLink(e)} target="_blank" rel="noopener noreferrer" className="pill">
+                    <IconPin size={16} /> {ui('openMaps')}
+                  </a>
+                </div>
+              )}
             </div>
           </li>
         ))}

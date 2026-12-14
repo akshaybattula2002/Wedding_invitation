@@ -135,7 +135,7 @@ const Icon = ({ children, size = 30 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
 );
 export const IconClock = () => <Icon><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Icon>;
-export const IconPin = () => <Icon><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.800 12 21 12 21z" /><circle cx="12" cy="9.500" r="2.500" /></Icon>;
+export const IconPin = ({ size = 30 }) => <Icon size={size}><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.800 12 21 12 21z" /><circle cx="12" cy="9.500" r="2.500" /></Icon>;
 export const IconShirt = () => <Icon><path d="M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z" /></Icon>;
 export const IconSparkle = () => <Icon><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM19 16l.8 2.200L22 19l-2.200.8L19 22l-.8-2.200L16 19l2.200-.8z" /></Icon>;
 export const IconBus = () => <Icon><rect x="4" y="4" width="16" height="13" rx="2" /><path d="M4 11h16M7 21v-4M17 21v-4" /><circle cx="8" cy="14" r=".8" /><circle cx="16" cy="14" r=".8" /></Icon>;

@@ -13,7 +13,6 @@ const json = (method, body) => ({ method, headers: { 'Content-Type': 'applicatio
 
 export const api = {
   content: () => request('/api/content'),
-  rsvp: (body) => request('/api/rsvp', json('POST', body)),
   admin: {
     login: (email, password) => request('/api/admin/login', json('POST', { email, password })),
     logout: () => request('/api/admin/logout', { method: 'POST' }),
@@ -27,7 +26,5 @@ export const api = {
       fd.append('file', file);
       return request('/api/admin/upload', { method: 'POST', body: fd });
     },
-    rsvps: () => request('/api/admin/rsvps'),
-    deleteRsvp: (id) => request(`/api/admin/rsvps/${id}`, { method: 'DELETE' }),
   },
 };

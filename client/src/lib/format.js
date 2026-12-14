@@ -52,3 +52,28 @@ export const mapEmbedSrc = (venue, lang) => {
 };
 export const mapOpenLink = (venue) =>
   safeUrl(venue.mapsLink) || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${tr(venue.name, 'en')} ${tr(venue.address, 'en')}`)}`;
+
+const cleanEventAddr = (e) =>
+  tr(e?.location, 'en')
+    .replace(/^at\s+(?:the\s+)?(?:bride|groom)'?s\s+house[,:\s-]*/i, '')
+    .trim();
+
+export const hasEventMap = (e) => {
+  if (safeUrl(e?.mapsLink) || safeUrl(e?.mapsEmbed)) return true;
+  const addr = cleanEventAddr(e);
+  return Boolean(addr && (addr.includes(',') || /\d{5,}/.test(addr)));
+};
+
+export const eventMapEmbedSrc = (e, lang) => {
+  const emb = safeUrl(e?.mapsEmbed);
+  if (emb && /^https:\/\/(www\.google\.com|maps\.google\.com)\/maps/.test(emb)) return emb;
+  const q = cleanEventAddr(e) || tr(e?.location, 'en');
+  return `https://maps.google.com/maps?q=${encodeURIComponent(q)}&hl=${lang}&z=15&output=embed`;
+};
+
+export const eventMapOpenLink = (e) => {
+  const link = safeUrl(e?.mapsLink);
+  if (link) return link;
+  const q = cleanEventAddr(e) || tr(e?.location, 'en');
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+};

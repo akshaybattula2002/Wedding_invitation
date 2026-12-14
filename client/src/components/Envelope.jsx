@@ -56,6 +56,22 @@ export default function Envelope({ open, preview = false, onOpen, onDone }) {
             style={{ boxShadow: 'inset 0 1px 3px rgba(0,0,0,.35)' }}
             aria-hidden="true"
           />
+          <svg
+            viewBox="0 0 120 120"
+            className="pointer-events-none absolute inset-0 h-full w-full text-[#f5dfb8]/30"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.9"
+            aria-hidden="true"
+          >
+            {Array.from({ length: 12 }, (_, i) => (
+              <path
+                key={i}
+                d="M52 14 Q60 5 68 14"
+                transform={`rotate(${i * 30} 60 60)`}
+              />
+            ))}
+          </svg>
           <span className="relative px-4 font-display text-[0.72rem] uppercase leading-snug tracking-[0.18em] text-[#f5e6cc] drop-shadow-[0_1px_2px_rgba(0,0,0,.5)]">
             {ui('tapToOpen')}
           </span>

@@ -61,9 +61,11 @@ const EventRow = (p) => (
     <Bi path={`${p}.title`} label="Title" />
     <Bi path={`${p}.description`} label="Description" multiline />
     <Bi path={`${p}.location`} label="Location (optional)" />
+    <Text path={`${p}.mapsLink`} label="Google Maps link (optional)" placeholder="https://maps.app.goo.gl/…" />
+    <Text path={`${p}.mapsEmbed`} label="Google Maps embed URL (optional)" placeholder="https://www.google.com/maps/embed?…" help="Optional – otherwise built automatically from the location address" />
   </>
 );
-const blankEvent = { date: '', time: '', title: { en: '', te: '' }, description: { en: '', te: '' }, location: { en: '', te: '' } };
+const blankEvent = { date: '', time: '', title: { en: '', te: '' }, description: { en: '', te: '' }, location: { en: '', te: '' }, mapsLink: '', mapsEmbed: '' };
 
 export const Events = () => (
   <>
@@ -115,7 +117,7 @@ export const Theme = () => (
 );
 const UI_SECTIONS = {
   welcome: 'Welcome message', scratch: 'Scratch to reveal / date', gallery: 'Photo gallery', countdown: 'Countdown',
-  timeline: 'Program timeline', venue: 'Venue & map', prewedding: 'Pre-wedding events', rsvp: 'RSVP form',
+  timeline: 'Program timeline', venue: 'Venue & map', prewedding: 'Pre-wedding events',
 };
 
 export const Labels = () => (
@@ -125,65 +127,6 @@ export const Labels = () => (
     ))}
   </Card>
 );
-
-export function Rsvp() {
-  const { toast } = useDraft();
-  const [data, setData] = useState(null);
-  const load = () => api.admin.rsvps().then(setData).catch((e) => toast(e.message, true));
-  useEffect(() => { load(); }, []);
-  const del = async (id) => {
-    if (!confirm('Delete this response?')) return;
-    await api.admin.deleteRsvp(id);
-    load();
-  };
-  return (
-    <>
-      <Card title="RSVP settings">
-        <Check path="rsvp.enabled" label="Accept RSVPs" />
-        <Check path="rsvp.askEmail" label="Require guests to enter an email address" />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Text path="rsvp.deadline" label="Deadline (optional)" type="date" />
-          <Text path="rsvp.maxGuests" label="Max guests per response" type="number" />
-        </div>
-        <Bi path="rsvp.intro" label="Intro text above the form" multiline />
-      </Card>
-      <Card title="Responses">
-        {!data ? <p className="text-sm text-stone-500">Loading…</p> : (
-          <>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {[['Responses', data.summary.responses], ['Attending', data.summary.attending], ['Declined', data.summary.declined], ['Total guests', data.summary.totalGuests]].map(([k, v]) => (
-                <div key={k} className="rounded-xl bg-amber-50 p-3 text-center"><div className="text-2xl font-bold text-amber-800">{v}</div><div className="text-xs text-stone-500">{k}</div></div>
-              ))}
-            </div>
-            <div className="flex gap-3">
-              <a className="rounded-lg border border-amber-600 px-3 py-1.5 text-sm font-medium text-amber-700 hover:bg-amber-50" href="/api/admin/rsvps.csv">Download CSV</a>
-              <button className="text-sm underline" onClick={load}>Refresh</button>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="text-xs uppercase text-stone-500"><tr><th className="p-2">Name</th><th className="p-2">Attending</th><th className="p-2">Guests</th><th className="p-2">Email</th><th className="p-2">Message</th><th className="p-2">Date</th><th /></tr></thead>
-                <tbody>
-                  {data.items.map((r) => (
-                    <tr key={r._id} className="border-t align-top">
-                      <td className="p-2 font-medium">{r.name}</td>
-                      <td className="p-2">{r.attending === 'yes' ? '✅ Yes' : '❌ No'}</td>
-                      <td className="p-2">{r.guests}</td>
-                      <td className="p-2">{r.email}</td>
-                      <td className="max-w-xs p-2 text-stone-600">{r.message}</td>
-                      <td className="whitespace-nowrap p-2 text-stone-500">{new Date(r.createdAt).toLocaleDateString()}</td>
-                      <td className="p-2"><button className="text-red-600 underline" onClick={() => del(r._id)}>Delete</button></td>
-                    </tr>
-                  ))}
-                  {!data.items.length && <tr><td colSpan={7} className="p-4 text-center text-stone-400">No responses yet.</td></tr>}
-                </tbody>
-              </table>
-            </div>
-          </>
-        )}
-      </Card>
-    </>
-  );
-}
 
 export function Account() {
   const { toast } = useDraft();
