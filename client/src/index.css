@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #b8892f; --gold-light: #e3c370; --burgundy: #7a0f14; --navy: #14172e;
+  --cream: #f5f2eb; --cream-deep: #ece6d8; --ink: #2b2118;
+  --gold-rgb: 184 137 47; --gold-light-rgb: 227 195 112; --burgundy-rgb: 122 15 20; --navy-rgb: 20 23 46;
+  --cream-rgb: 245 242 235; --cream-deep-rgb: 236 230 216; --ink-rgb: 43 33 24;
+  --font-names: 'Great Vibes', cursive;
+  --font-script: 'Italianno', 'Great Vibes', cursive;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+}
+/* Telugu needs fonts that actually contain Telugu glyphs */
+html[lang='te'] {
+  --font-names: 'Tiro Telugu', 'Noto Serif Telugu', serif;
+  --font-script: 'Tiro Telugu', 'Noto Serif Telugu', serif;
+  --font-body: 'Noto Serif Telugu', 'Tiro Telugu', serif;
+  --font-display: 'Noto Serif Telugu', serif;
+}
+
+html[lang='te'] .font-script { zoom: .8; line-height: 1.5; }
+html[lang='te'] .font-names { zoom: .72; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--font-body); font-size: 18px; line-height: 1.7; overflow-x: hidden; }
+html[lang='te'] body { line-height: 1.9; font-size: 16px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* soft ornamental paper texture */
+.paper { background-image: radial-gradient(rgba(184,137,47,.07) 1px, transparent 1.4px); background-size: 26px 26px; }
+
+.gold-text { background: linear-gradient(180deg, var(--gold-light), var(--gold) 60%, #8a6320); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+.btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; background: linear-gradient(180deg, #c9a04a, var(--gold)); color: #fff; padding: .7rem 1.6rem; border-radius: .5rem; font-family: var(--font-display); font-size: .95rem; box-shadow: 0 6px 16px rgba(184,137,47,.35); transition: transform .2s, filter .2s; border: 0; cursor: pointer; }
+.btn-gold:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.btn-gold:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.pill { display: inline-flex; align-items: center; gap: .45rem; background: rgba(255,255,255,.92); color: var(--gold); border: 1px solid rgba(184,137,47,.25); border-radius: 999px; padding: .5rem 1rem; font-family: var(--font-display); font-size: .85rem; box-shadow: 0 6px 20px rgba(0,0,0,.12); cursor: pointer; backdrop-filter: blur(6px); }
+.field { width: 100%; background: #fffdf8; border: 1px solid rgba(184,137,47,.35); border-radius: .5rem; padding: .65rem .85rem; font-family: var(--font-body); font-size: 1rem; color: var(--ink); }
+.field:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+@keyframes sway { 0%,100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@keyframes flicker { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+.bob { animation: bob 1.8s ease-in-out infinite; }
+.sway { transform-origin: top center; animation: sway 6s ease-in-out infinite; }
+
+@media print {
+  .no-print, .envelope, canvas { display: none !important; }
+  .print-show { opacity: 1 !important; transform: none !important; }
+  section { break-inside: avoid; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
