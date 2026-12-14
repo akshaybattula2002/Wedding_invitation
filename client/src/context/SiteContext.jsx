@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { api } from '../lib/api.js';
+import staticContent from '../lib/staticContent.json';
 import { tr } from '../lib/format.js';
 import { UI } from '../lib/i18n.js';
 
@@ -36,7 +37,9 @@ export function SiteProvider({ children, previewContent }) {
 
   useEffect(() => {
     if (previewContent) return;
-    api.content().then(setContent).catch((e) => setError(e.message));
+    api.content()
+      .then((d) => setContent(d && d.couple ? d : staticContent))
+      .catch(() => setContent(staticContent));
   }, [previewContent]);
 
   useEffect(() => {

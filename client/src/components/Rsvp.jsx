@@ -17,12 +17,41 @@ export default function Rsvp() {
 
   const submit = async (e) => {
     e.preventDefault();
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const guests = form.attending === 'no' ? 0 : Number(form.guests);
+    if (!name) return setState({ busy: false, done: false, error: 'Please enter your name.' });
+    if (!form.attending) return setState({ busy: false, done: false, error: 'Please tell us if you will attend.' });
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setState({ busy: false, done: false, error: 'Please enter a valid email address.' });
+    if (cfg.askEmail && !email) return setState({ busy: false, done: false, error: 'Please enter your email address.' });
+
     setState({ busy: true, done: false, error: '' });
     try {
-      await api.rsvp({ ...form, guests: form.attending === 'no' ? 0 : Number(form.guests), language: lang });
+      const res = await api.rsvp({ ...form, name, email, guests, language: lang });
+      if (!res?.ok) throw Object.assign(new Error('No API'), { status: 404 });
       setState({ busy: false, done: true, error: '' });
       setForm(empty);
     } catch (err) {
+      if (err.status === 404 || err.status === 405 || !err.status) {
+        try {
+          const body = new URLSearchParams({
+            'form-name': 'rsvp',
+            name,
+            email,
+            attending: form.attending,
+            guests: String(guests),
+            message: form.message.trim(),
+            language: lang,
+            website: form.website,
+          }).toString();
+          const nf = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+          if (nf.ok) {
+            setState({ busy: false, done: true, error: '' });
+            setForm(empty);
+            return;
+          }
+        } catch { /* fall through to error */ }
+      }
       setState({ busy: false, done: false, error: err.message });
     }
   };
