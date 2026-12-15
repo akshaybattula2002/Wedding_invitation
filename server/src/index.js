@@ -3,13 +3,13 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import mongoose from 'mongoose';
+// import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import helmet from 'helmet';
 import cors from 'cors';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
-import Admin from './models/Admin.js';
+// import Admin from './models/Admin.js';
 import publicRoutes, { loadContent } from './routes/public.js';
 import adminRoutes from './routes/admin.js';
 import { UPLOAD_DIR } from './utils/storage.js';
@@ -20,7 +20,7 @@ const PORT = process.env.PORT || 5000;
 
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
   if (isProd) throw new Error('JWT_SECRET must be set (32+ characters) in production.');
-  console.warn('⚠️  Using an insecure development JWT_SECRET. Set JWT_SECRET in server/.env');
+  console.warn('⚠️ Using an insecure development JWT_SECRET. Set JWT_SECRET in server/.env');
   process.env.JWT_SECRET = 'dev-only-insecure-secret-change-me-please-0123456789';
 }
 
@@ -104,22 +104,23 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'Something went wrong on the server.' });
 });
 
-async function ensureAdmin() {
-  const email = process.env.ADMIN_EMAIL?.toLowerCase().trim();
-  const password = process.env.ADMIN_PASSWORD;
-  if ((await Admin.countDocuments()) > 0) return;
-  if (!email || !password) return console.warn('⚠️  No admin exists. Set ADMIN_EMAIL and ADMIN_PASSWORD in server/.env and restart.');
-  await Admin.create({ email, passwordHash: await bcrypt.hash(password, 12) });
-  console.log(`✅ Admin account created for ${email}`);
-}
+// async function ensureAdmin() {
+//   const email = process.env.ADMIN_EMAIL?.toLowerCase().trim();
+//   const password = process.env.ADMIN_PASSWORD;
+//   if ((await Admin.countDocuments()) > 0) return;
+//   if (!email || !password) return console.warn('⚠️ No admin exists. Set ADMIN_EMAIL and ADMIN_PASSWORD in server/.env and restart.');
+//   await Admin.create({ email, passwordHash: await bcrypt.hash(password, 12) });
+//   console.log(`✅ Admin account created for ${email}`);
+// }
 
-mongoose
-  .connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/wedding-invite')
-  .then(async () => {
-    await ensureAdmin();
-    app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
-  })
-  .catch((e) => {
-    console.error('MongoDB connection failed:', e.message);
-    process.exit(1);
-  });
+// mongoose
+//   .connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/wedding-invite')
+//   .then(async () => {
+//     await ensureAdmin();
+//     app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
+//   })
+//   .catch((e) => {
+//     console.error('MongoDB connection failed:', e.message);
+//     process.exit(1);
+//   });
+app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
