@@ -117,7 +117,7 @@ export const Theme = () => (
 );
 const UI_SECTIONS = {
   welcome: 'Welcome message', scratch: 'Scratch to reveal / date', gallery: 'Photo gallery', countdown: 'Countdown',
-  timeline: 'Program timeline', venue: 'Venue & map', prewedding: 'Pre-wedding events',
+  timeline: 'Wedding Celebrations', venue: 'Venue & map', prewedding: 'Pre-wedding events',
 };
 
 export const Labels = () => (

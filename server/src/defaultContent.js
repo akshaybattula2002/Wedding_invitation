@@ -45,8 +45,8 @@ export const defaultContent = {
       'మా వివాహ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము'
     ),
     welcome: b(
-      'We are honored to welcome you to the wedding ceremony of Sneha & Arjun as they begin their journey together in love and happiness. We thank you for being part of this blessed occasion.',
-      'స్నేహ & అర్జున్ ప్రేమ, ఆనందాలతో తమ జీవిత ప్రయాణాన్ని ప్రారంభిస్తున్న ఈ శుభ వివాహ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము. ఈ శుభ సందర్భంలో మీరు భాగమైనందుకు కృతజ్ఞతలు.'
+      'It is great pleasure for us to invite you to the wedding ceremony of Sneha & Arjun as they begin their journey together in love and happiness. We thank you for being part of this blessed occasion.',
+      'స్నేహ & అర్జున్ వివాహ వేడుకకు మిమ్మల్ని ఆహ్వానించడం మాకు ఎంతో ఆనందంగా ఉంది. ప్రేమ, ఆనందాలతో కూడిన వారి జీవిత ప్రయాణంలో మీరు భాగమైనందుకు కృతజ్ఞతలు.'
     ),
     afterWedding: b(
       'We are now married! Thank you for your love and blessings.',

@@ -112,7 +112,7 @@ export function BottomBar({ shareUrl, preview = false, showNext = false, onNext 
         </div>
       )}
       <div
-        className={`no-print pointer-events-none ${preview ? 'sticky bottom-0 z-20 -mt-14' : 'fixed inset-x-0 bottom-0 z-40'} flex items-center justify-between p-4`}
+        className={`no-print pointer-events-none ${preview ? 'sticky bottom-0 z-20 -mt-14' : 'fixed inset-x-0 bottom-0 z-40'} mx-auto flex w-full max-w-[560px] items-center justify-between p-4`}
         style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
       >
         <button className="pill pointer-events-auto" onClick={() => setLang(lang === 'en' ? 'te' : 'en')} lang={lang === 'en' ? 'te' : 'en'}>

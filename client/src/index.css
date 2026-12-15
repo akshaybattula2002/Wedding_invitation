@@ -37,7 +37,7 @@ html[lang='te'] body { line-height: 1.9; font-size: 16px; }
 .btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; background: linear-gradient(180deg, #c9a04a, var(--gold)); color: #fff; padding: .7rem 1.6rem; border-radius: .5rem; font-family: var(--font-display); font-size: .95rem; box-shadow: 0 6px 16px rgba(184,137,47,.35); transition: transform .2s, filter .2s; border: 0; cursor: pointer; }
 .btn-gold:hover { filter: brightness(1.07); transform: translateY(-1px); }
 .btn-gold:disabled { opacity: .6; cursor: not-allowed; transform: none; }
-.pill { display: inline-flex; align-items: center; gap: .45rem; background: rgba(255,255,255,.92); color: var(--gold); border: 1px solid rgba(184,137,47,.25); border-radius: 999px; padding: .5rem 1rem; font-family: var(--font-display); font-size: .85rem; box-shadow: 0 6px 20px rgba(0,0,0,.12); cursor: pointer; backdrop-filter: blur(6px); }
+.pill { display: inline-flex; align-items: center; gap: .45rem; background: linear-gradient(180deg, #fae8ba 0%, #e4bd67 100%); color: #6e4408; border: 1.5px solid #c3902c; border-radius: 999px; padding: .5rem 1.05rem; font-family: var(--font-display); font-size: .85rem; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,.35), inset 0 1px 1px rgba(255,255,255,.65); cursor: pointer; }
 .field { width: 100%; background: #fffdf8; border: 1px solid rgba(184,137,47,.35); border-radius: .5rem; padding: .65rem .85rem; font-family: var(--font-body); font-size: 1rem; color: var(--ink); }
 .field:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 
