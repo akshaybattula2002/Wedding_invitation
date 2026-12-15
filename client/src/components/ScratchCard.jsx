@@ -52,20 +52,21 @@ export default function ScratchCard() {
     const c = canvas.current;
     const r = c.getBoundingClientRect();
     const dpr = c.width / r.width;
-    const x = (e.clientX - r.left) * dpr;
-    const y = (e.clientY - r.top) * dpr;
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
     const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'destination-out';
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = 48 * dpr;
+    ctx.lineWidth = 48;
     ctx.beginPath();
     if (lastPt.current) {
       ctx.moveTo(lastPt.current.x, lastPt.current.y);
       ctx.lineTo(x, y);
       ctx.stroke();
     } else {
-      ctx.arc(x, y, 24 * dpr, 0, Math.PI * 2);
+      ctx.arc(x, y, 24, 0, Math.PI * 2);
       ctx.fill();
     }
     lastPt.current = { x, y };
@@ -82,22 +83,22 @@ export default function ScratchCard() {
       {revealed && <Confetti />}
       <Reveal>
         <div className="mb-8 text-center">
-          <h2 className="font-script text-[2.4rem] text-gold sm:text-5xl">{revealed ? ui('foreverBegins') : ui('scratchTitle')}</h2>
+          <h2 className="font-script text-[clamp(1.75rem,8vw,3rem)] leading-tight text-gold">{revealed ? ui('foreverBegins') : ui('scratchTitle')}</h2>
           <Divider className="mt-3" />
         </div>
       </Reveal>
 
       <div className="relative">
-        <div ref={wrap} className="relative mx-auto h-52 w-full max-w-md select-none sm:h-56">
+        <div ref={wrap} className="relative mx-auto h-[clamp(13rem,56vw,14rem)] w-full max-w-md select-none sm:h-56">
           <motion.div
             className="absolute inset-0 grid place-items-center rounded-2xl bg-[#fffdf8] px-4 text-center shadow-[0_14px_40px_rgba(120,90,30,.2)]"
             animate={revealed ? { scale: [0.96, 1] } : {}}
           >
-            <div>
-              <p className="font-script text-3xl text-gold">{t(w.invitedText)}</p>
-              <p className="font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">{fmtDate(w.date, lang, FULL)}</p>
-              <p className="font-script text-2xl text-gold">{fmtDate(w.date, lang, WEEKDAY)}</p>
-              <p className="font-body text-lg tracking-wide text-gold/90">{fmtTime(w.time, lang)}</p>
+            <div className="w-full max-w-full space-y-1">
+              <p className="font-script text-[clamp(1.4rem,6vw,1.875rem)] leading-tight text-gold">{t(w.invitedText)}</p>
+              <p className="break-words font-display text-[clamp(1.2rem,6vw,1.875rem)] font-bold leading-tight text-ink sm:text-4xl">{fmtDate(w.date, lang, FULL)}</p>
+              <p className="font-script text-xl leading-tight text-gold sm:text-2xl">{fmtDate(w.date, lang, WEEKDAY)}</p>
+              <p className="font-body text-base tracking-wide text-gold/90 sm:text-lg">{fmtTime(w.time, lang)}</p>
             </div>
           </motion.div>
           {!revealed && (
@@ -115,7 +116,7 @@ export default function ScratchCard() {
           )}
         </div>
         {!revealed && (
-          <button className="no-print mx-auto mt-4 block text-sm text-gold/80 underline underline-offset-4" onClick={() => setRevealed(true)}>
+          <button className="no-print mx-auto mt-4 block min-h-11 px-3 text-sm text-gold/80 underline underline-offset-4" onClick={() => setRevealed(true)}>
             {t({ en: 'Tap here to reveal instantly', te: 'వెంటనే చూడటానికి ఇక్కడ నొక్కండి' })}
           </button>
         )}
