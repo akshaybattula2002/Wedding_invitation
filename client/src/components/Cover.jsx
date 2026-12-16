@@ -69,12 +69,12 @@ export default function Cover({ onNext, preview = false }) {
 
         <div className="relative z-10 flex w-full flex-col items-center">
           <CoverHeader mantra={mantra} />
-          <div className="mt-[2.8cqw] w-full">
+          <div className="mt-[1.6cqw] w-full">
             <CoverBlessing blessing={blessing} invitationLine={t(content.messages.invitation)} />
           </div>
         </div>
 
-        <div className="relative z-10 flex flex-1 flex-col items-center justify-center pb-[22svh] sm:pb-[36cqw]">
+        <div className="relative z-10 flex flex-1 flex-col items-center justify-center pb-[27svh] sm:pb-[44cqw]">
           <CoverCouple bride={bride} groom={groom} t={t} lang={lang} />
         </div>
 

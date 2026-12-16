@@ -3,7 +3,7 @@ import { parentsLine } from '../lib/i18n.js';
 /** Top sacred header: Ganesha (left), Shree Ganeshaya Namah + lotus (center), Venkateswara & Padmavati (right). */
 export function CoverHeader({ mantra }) {
   return (
-    <div className="relative z-20 flex w-full items-center justify-between gap-[1.5cqw] px-[10.8%] pt-[3%]">
+    <div className="relative z-20 flex w-full items-center justify-between gap-[1.5cqw] px-[10.8%] pt-[2.4%]">
       <img
         src="/assets/ganesha.png"
         alt="Lord Ganesha"
@@ -62,7 +62,7 @@ export function CoverBlessing({ blessing, invitationLine }) {
           decoding="async"
         />
       </div>
-      <p className="mt-[2.2cqw] font-body text-[clamp(12px,3.6cqw,20px)] italic leading-snug tracking-[0.01em] text-[#faf7ef]">
+      <p className="mt-[1.8cqw] font-body text-[clamp(12px,3.6cqw,20px)] italic leading-snug tracking-[0.01em] text-[#faf7ef]">
         {invitationLine}
       </p>
     </div>
@@ -117,7 +117,7 @@ export function CoverCouple({ bride, groom, t, lang }) {
 /** Bottom "SCROLL" prompt + small gold downward triangle seated cleanly above the bottom lotus crest. */
 export function CoverScrollFooter({ label, onNext }) {
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-[14.2%] z-20 flex w-full flex-col items-center">
+    <div className="pointer-events-none absolute inset-x-0 bottom-[16.2%] z-20 flex w-full flex-col items-center">
       <button
         type="button"
         onClick={onNext}
