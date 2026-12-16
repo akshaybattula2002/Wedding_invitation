@@ -79,7 +79,7 @@ export function MusicButton({ music, preview = false }) {
     <button
       onClick={music.toggle}
       aria-label={music.playing ? ui('mute') : ui('unmute')}
-      className={`no-print ${preview ? 'absolute right-3 top-3 z-20' : 'fixed right-4 top-4 z-40'} grid h-11 w-11 place-items-center rounded-xl bg-gold text-white shadow-lg`}
+      className={`no-print ${preview ? 'absolute right-2 top-2 z-20' : 'fixed right-1.5 top-1.5 z-40 sm:right-5 sm:top-5'} grid h-7 w-7 place-items-center rounded-full border border-[#f3d173]/55 bg-[#061547]/80 text-[#f5d882] shadow-lg backdrop-blur-sm transition-transform hover:scale-105 active:scale-95 sm:h-11 sm:w-11 [&>svg]:h-4 [&>svg]:w-4 sm:[&>svg]:h-5 sm:[&>svg]:w-5`}
     >
       <IconSound muted={!music.playing} />
     </button>
@@ -87,7 +87,7 @@ export function MusicButton({ music, preview = false }) {
 }
 
 /** Bottom bar: language switch (left) + Next section arrow / WhatsApp share (right). */
-export function BottomBar({ shareUrl, preview = false, showNext = false, onNext }) {
+export function BottomBar({ shareUrl, preview = false, showNext = false, scrolled = false, onNext }) {
   const { lang, setLang, ui, content } = useSite();
   const text = `${tr(content.meta.shareMessage, lang)} ${shareUrl}`;
   const nextBtn = showNext && onNext && (
@@ -112,14 +112,25 @@ export function BottomBar({ shareUrl, preview = false, showNext = false, onNext 
         </div>
       )}
       <div
-        className={`no-print pointer-events-none ${preview ? 'sticky bottom-0 z-20 -mt-14' : 'fixed inset-x-0 bottom-0 z-40'} flex items-center justify-between p-4`}
-        style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+        className={`no-print pointer-events-none ${preview ? 'sticky bottom-0 z-20 -mt-14 px-3 py-3' : 'fixed inset-x-0 bottom-0 z-40 px-3 py-2.5 sm:px-8 sm:py-4'} mx-auto flex w-full max-w-6xl items-center justify-between transition-opacity duration-300 ${
+          !preview && !scrolled ? 'opacity-0 sm:opacity-100' : 'opacity-100'
+        }`}
+        style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
       >
-        <button className="pill pointer-events-auto" onClick={() => setLang(lang === 'en' ? 'te' : 'en')} lang={lang === 'en' ? 'te' : 'en'}>
+        <button
+          className={`pill ${!preview && !scrolled ? 'pointer-events-none sm:pointer-events-auto' : 'pointer-events-auto'}`}
+          onClick={() => setLang(lang === 'en' ? 'te' : 'en')}
+          lang={lang === 'en' ? 'te' : 'en'}
+        >
           <IconGlobe /> {ui('switchLang')}
         </button>
         {preview ? nextBtn : (
-          <a className="pill pointer-events-auto" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">
+          <a
+            className={`pill ${!scrolled ? 'pointer-events-none sm:pointer-events-auto' : 'pointer-events-auto'}`}
+            href={`https://wa.me/?text=${encodeURIComponent(text)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <IconWhatsApp /> {ui('share')}
           </a>
         )}

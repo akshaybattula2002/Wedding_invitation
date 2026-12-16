@@ -34,6 +34,19 @@ html[lang='te'] body { line-height: 1.9; font-size: 16px; }
 .paper { background-image: radial-gradient(rgba(184,137,47,.07) 1px, transparent 1.4px); background-size: 26px 26px; }
 
 .gold-text { background: linear-gradient(180deg, var(--gold-light), var(--gold) 60%, #8a6320); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+.cover-gold-text {
+  background: linear-gradient(180deg, #fff5be 0%, #f6cf5b 38%, #e4ac2d 72%, #b67a12 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .72));
+}
+.invite-stage {
+  container-type: inline-size;
+}
+.royal-outer-bg {
+  background: radial-gradient(ellipse 70% 60% at 50% 48%, #0a236e 0%, #051342 52%, #020926 100%);
+}
 .btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; background: linear-gradient(180deg, #c9a04a, var(--gold)); color: #fff; padding: .7rem 1.6rem; border-radius: .5rem; font-family: var(--font-display); font-size: .95rem; box-shadow: 0 6px 16px rgba(184,137,47,.35); transition: transform .2s, filter .2s; border: 0; cursor: pointer; }
 .btn-gold:hover { filter: brightness(1.07); transform: translateY(-1px); }
 .btn-gold:disabled { opacity: .6; cursor: not-allowed; transform: none; }

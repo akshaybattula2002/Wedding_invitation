@@ -11,6 +11,7 @@ export default function Public({ preview = false }) {
   const [opened, setOpened] = useState(false);
   const [gone, setGone] = useState(false);
   const [showNext, setShowNext] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const mainRef = useRef(null);
   const endedAtClosing = useRef(false);
   const music = useMusic(content?.media?.music?.url);
@@ -55,6 +56,7 @@ export default function Public({ preview = false }) {
         ? scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 24
         : window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 24;
       const hasNext = children.some((el) => el.getBoundingClientRect().top - topOffset > 40);
+      setScrolled(preview ? scroller.scrollTop > 32 : window.scrollY > 32);
       setShowNext(pastCover && notAtBottom && hasNext);
     };
 
@@ -92,7 +94,7 @@ export default function Public({ preview = false }) {
       {!gone && <Envelope open={opened} preview={preview} onOpen={handleOpen} onDone={() => setGone(true)} />}
       {opened && <MusicButton music={music} preview={preview} />}
       <main ref={mainRef}>
-        <Cover onNext={scrollNext} />
+        <Cover onNext={scrollNext} preview={preview} />
         {s.welcome && <Welcome />}
         {s.scratch && <ScratchCard />}
         {s.gallery && <Gallery />}
@@ -102,7 +104,7 @@ export default function Public({ preview = false }) {
         {s.prewedding && <PreWedding />}
         <Closing shareUrl={shareUrl} />
       </main>
-      {opened && <BottomBar shareUrl={shareUrl} preview={preview} showNext={showNext} onNext={scrollNext} />}
+      {opened && <BottomBar shareUrl={shareUrl} preview={preview} showNext={showNext} scrolled={scrolled} onNext={scrollNext} />}
     </div>
   );
 }
