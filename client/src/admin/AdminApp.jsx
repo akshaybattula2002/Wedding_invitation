@@ -6,7 +6,7 @@ import { DraftProvider, getValue, setIn } from './fields.jsx';
 import { Account, Couple, Events, Labels, Media, Messages, Theme, Wedding } from './tabs.jsx';
 
 const TABS = [
-  ['couple', '💑 Bride & Groom', Couple],
+  ['couple', '💑 Groom & Bride', Couple],
   ['wedding', '📅 Date & Venue', Wedding],
   ['messages', '✉️ Messages', Messages],
   ['events', '🕰️ Events', Events],

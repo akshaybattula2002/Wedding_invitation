@@ -4,14 +4,14 @@ const b = (en, te = '') => ({ en, te });
 
 export const defaultContent = {
   meta: {
-    title: b('Sneha & Arjun – Wedding Invitation', 'స్నేహ & అర్జున్ – వివాహ ఆహ్వానం'),
+    title: b('Arjun & Sneha – Wedding Invitation', 'అర్జున్ & స్నేహ – వివాహ ఆహ్వానం'),
     description: b(
-      'You are warmly invited to the wedding of Sneha & Arjun.',
-      'స్నేహ & అర్జున్ వివాహ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము.'
+      'You are warmly invited to the wedding of Arjun & Sneha.',
+      'అర్జున్ & స్నేహ వివాహ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము.'
     ),
     shareMessage: b(
-      'You are warmly invited to the wedding of Sneha & Arjun 💛',
-      'స్నేహ & అర్జున్ వివాహ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము 💛'
+      'You are warmly invited to the wedding of Arjun & Sneha 💛',
+      'అర్జున్ & స్నేహ వివాహ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము 💛'
     ),
   },
 
@@ -45,8 +45,8 @@ export const defaultContent = {
       'మా వివాహ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము'
     ),
     welcome: b(
-      'We are honored to welcome you to the wedding ceremony of Sneha & Arjun as they begin their journey together in love and happiness. We thank you for being part of this blessed occasion.',
-      'స్నేహ & అర్జున్ ప్రేమ, ఆనందాలతో తమ జీవిత ప్రయాణాన్ని ప్రారంభిస్తున్న ఈ శుభ వివాహ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము. ఈ శుభ సందర్భంలో మీరు భాగమైనందుకు కృతజ్ఞతలు.'
+      'We are honored to welcome you to the wedding ceremony of Arjun & Sneha as they begin their journey together in love and happiness. We thank you for being part of this blessed occasion.',
+      'అర్జున్ & స్నేహ ప్రేమ, ఆనందాలతో తమ జీవిత ప్రయాణాన్ని ప్రారంభిస్తున్న ఈ శుభ వివాహ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము. ఈ శుభ సందర్భంలో మీరు భాగమైనందుకు కృతజ్ఞతలు.'
     ),
     afterWedding: b(
       'We are now married! Thank you for your love and blessings.',

@@ -229,7 +229,7 @@ export function Venue() {
 /* ---------- Closing ---------- */
 export function Closing({ shareUrl }) {
   const { content, t, ui } = useSite();
-  const names = `${t(content.couple.bride.name)} & ${t(content.couple.groom.name)}`;
+  const names = `${t(content.couple.groom.name)} & ${t(content.couple.bride.name)}`;
   const text = `${t(content.meta.shareMessage)} ${shareUrl}`;
   return (
     <Section id="closing" tone="deep" className="pb-28 text-center">

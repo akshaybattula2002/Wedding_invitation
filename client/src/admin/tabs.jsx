@@ -15,8 +15,8 @@ const Person = ({ p, who }) => (
 
 export const Couple = () => (
   <>
-    <Person p="couple.bride" who="Bride" />
     <Person p="couple.groom" who="Groom" />
+    <Person p="couple.bride" who="Bride" />
   </>
 );
 

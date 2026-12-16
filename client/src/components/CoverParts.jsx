@@ -103,13 +103,13 @@ function CouplePerson({ role, person, t, lang, Heading = 'h2' }) {
   );
 }
 
-/** Bride & Groom names, parent descriptions, and ornamental ampersand divider. */
+/** Groom & Bride names, parent descriptions, and ornamental ampersand divider. */
 export function CoverCouple({ bride, groom, t, lang }) {
   return (
     <div className="relative z-10 flex w-full flex-col items-center px-[6%]">
-      <CouplePerson role="bride" person={bride} t={t} lang={lang} Heading="h1" />
+      <CouplePerson role="groom" person={groom} t={t} lang={lang} Heading="h1" />
       <AmpersandDivider />
-      <CouplePerson role="groom" person={groom} t={t} lang={lang} />
+      <CouplePerson role="bride" person={bride} t={t} lang={lang} />
     </div>
   );
 }

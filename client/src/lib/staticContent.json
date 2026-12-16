@@ -1,16 +1,16 @@
 {
   "meta": {
     "title": {
-      "en": "Komal & Dashrat – Wedding Invitation",
-      "te": "కోమల్ & దశరథ్ – వివాహ ఆహ్వానం"
+      "en": "Dashrat & Komal – Wedding Invitation",
+      "te": "దశరథ్ & కోమల్ - వివాహ ఆహ్వానం"
     },
     "description": {
-      "en": "You are warmly invited to the wedding of Komal & Dashrat.",
-      "te": "కోమల్ మరియు దశరథ్ వివాహ వేడుకకు మీకు సాదర ఆహ్వానం."
+      "en": "You are warmly invited to the wedding of Dashrat & Komal.",
+      "te": "దశరథ్ మరియు కోమల్ వివాహ వేడుకకు మీకు సాదర ఆహ్వానం."
     },
     "shareMessage": {
-      "en": "You are warmly invited to the wedding of Komal & Dashrat 💛",
-      "te": "కోమల్ మరియు దశరథ్ వివాహ వేడుకకు మీకు సాదర ఆహ్వానం 💛"
+      "en": "You are warmly invited to the wedding of Dashrat & Komal 💛",
+      "te": "దశరథ్ & కోమల్ వివాహ వేడుకకు మీకు సాదర ఆహ్వానం 💛"
     }
   },
   "couple": {
@@ -25,7 +25,7 @@
       },
       "mother": {
         "en": "Chandrakala",
-        "te": "చంద్రకళ"
+        "te": " చంద్రకళ"
       },
       "qualification": {
         "en": "",
@@ -47,7 +47,7 @@
       },
       "mother": {
         "en": "Manikumari",
-        "te": "మణికుమారి"
+        "te": "మణికুমారి"
       },
       "qualification": {
         "en": "",
@@ -74,8 +74,8 @@
       "te": "మా వివాహ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము"
     },
     "welcome": {
-      "en": "It is a great pleasure to welcome you to the wedding ceremony of Komal & Dashrat as they begin their journey together in love and happiness. We thank you for being part of this blessed occasion.",
-      "te": "కోమల్ మరియు దశరథ్‌ల వివాహ వేడుకకు మిమ్మల్ని ఆహ్వానించడం మాకు ఎంతో ఆనందంగా ఉంది. ప్రేమతో, సంతోషంతో కూడిన వారి కొత్త జీవిత ప్రయాణంలో భాగస్వాములు అవుతున్నందుకు మీకు ధన్యవాదాలు."
+      "en": "It is great pleasure to welcome you to the wedding ceremony of Dashrat & Komal as they begin their journey together in love and happiness. We thank you for being part of this blessed occasion.",
+      "te": "దశరథ్ మరియు కోమల్‌ల వివాహ వేడుకకు మీకు స్వాగతం పలకడం మాకు ఎంతో ఆనందదాయకం. ప్రేమతో, సంతోషంతో కూడిన వారి కొత్త జీవిత ప్రయాణంలో భాగస్వాములు అవుతున్నందుకు మీకు ధన్యవాదాలు."
     },
     "afterWedding": {
       "en": "We are now married! Thank you for your love and blessings.",
@@ -96,8 +96,8 @@
       "te": "గెలాక్సీ బ్యాంకెట్"
     },
     "address": {
-      "en": "Vijay Condominium, Mehra Compound, Andheri–Kurla Road, Sakinaka, Mumbai 400072",
-      "te": "విజయ్ కాండోమినియం, మెహ్రా కాంపౌండ్, అంధేరి–కుర్లా రోడ్, సాకినాకా, ముంబై 400072"
+      "en": "301, 3rd floor, Vijay Condominium, Mehra Compound, Andheri–Kurla Road, Sakinaka, Mumbai 400072",
+      "te": "301, 3వ అంతస్తు, విజయ్ కాండోమినియం, మెహ్రా కాంపౌండ్, అంధేరి–కుర్లా రోడ్, సాకినాకా, ముంబై 400072"
     },
     "mapsLink": "https://maps.app.goo.gl/oetzn2LtHSH7gZWb7",
     "mapsEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.166681809304!2d72.8844028!3d19.100342299999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c86e547254a3%3A0x1f29ed9cc3c78d8d!2sGalaxy%20Banquet!5e0!3m2!1sen!2sin!4v1797268241035!5m2!1sen!2sin"
@@ -153,11 +153,11 @@
           "te": ""
         },
         "location": {
-          "en": "At Bride's House, 203, Phase 7, Bldg No 8, Sonam Pooja CHS, New Golden Nest, Bhayander East, Thane 401105",
-          "te": "వధువు నివాసంలో, 203, ఫేజ్ 7, బిల్డింగ్ నం. 8, సోనం పూజా సీహెచ్‌ఎస్, న్యూ గోల్డెన్ నెస్ట్, భయందర్ ఈస్ట్, థానే 401105"
+          "en": "At Groom's House, Room No. 312, 3rd Floor, P2 building, below Skywalk, Nehru Nagar, Kanjurmarg East, Mumbai, Maharashtra 400042",
+          "te": "వరుని నివాసం, గది సంఖ్య 312, 3వ అంతస్తు, P2 భవనం, స్కైవాక్ కింద, నెహ్రూ నగర్, కంజూర్ మార్గ్ ఈస్ట్, ముంబై, మహారాష్ట్ర 400042"
         },
-        "mapsLink": "https://maps.app.goo.gl/N4w4cVmQQQzK7M3C9",
-        "mapsEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3765.6088089399827!2d72.85762867498305!3d19.299370781951804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b1a60572a929%3A0x873be27eb187ad56!2sSonam%20Pooja%20Building%20No%207%20Phase%207%20New%20Golden%20Nest!5e0!3m2!1sen!2sin!4v1797273213335!5m2!1sen!2sin"
+        "mapsLink": "https://maps.app.goo.gl/XPAbnqZQrQ52qzb46",
+        "mapsEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.573330664821!2d72.92606357497873!3d19.12636498208866!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c7c5bcbd6c5f%3A0x52c50e0e0fbf3309!2sRoyal%20Punjab%20Restaurant%20%26%20bar!5e0!3m2!1sen!2sin!4v1797432251411!5m2!1sen!2sin"
       }
     ]
   },
@@ -166,7 +166,7 @@
     "ogImage": "",
     "gallery": [],
     "music": {
-      "url": "/uploads/1797272468493-4a18ce47e6c7.mp3",
+      "url": "/uploads/1797431997226-22922931158e.mp3",
       "autoplay": true
     }
   },
