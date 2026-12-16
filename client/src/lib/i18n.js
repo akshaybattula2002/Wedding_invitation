@@ -13,7 +13,7 @@ export const UI = {
   minutes: b('Minutes', 'నిమిషాలు'),
   seconds: b('Seconds', 'సెకన్లు'),
   gallery: b('Our Moments', 'మా మధుర క్షణాలు'),
-  timeline: b('Program Timeline', 'కార్యక్రమ వివరాలు'),
+  timeline: b('Wedding Celebrations', 'వివాహ వేడుకలు'),
   venue: b('Venue', 'వేదిక'),
   openMaps: b('View on Google Maps', 'గూగుల్ మ్యాప్స్‌లో చూడండి'),
   prewedding: b('Pre-Wedding Events', 'వివాహ పూర్వ వేడుకలు'),

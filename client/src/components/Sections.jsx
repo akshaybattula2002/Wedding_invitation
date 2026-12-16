@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useSite } from '../context/SiteContext.jsx';
 import { HEADER, eventMapEmbedSrc, eventMapOpenLink, fmtDate, fmtTime, groupByDate, hasEventMap, mapEmbedSrc, mapOpenLink, pad, targetMs } from '../lib/format.js';
 import {
-  Divider, Heart, IconClock, IconPin, IconSparkle, IconPrint, IconWhatsApp,
+  Divider, Heart, IconClock, IconPin, IconSparkle, IconWhatsApp,
   Reveal, Section, SectionTitle, Vine,
 } from './Ornaments.jsx';
 
@@ -242,7 +242,6 @@ export function Closing({ shareUrl }) {
         <p className="mt-6 font-names text-5xl text-gold">{names}</p>
         <div className="no-print mt-8 flex flex-wrap justify-center gap-3">
           <a className="btn-gold" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> {ui('share')}</a>
-          <button className="btn-gold" onClick={() => window.print()}><IconPrint /> {ui('print')}</button>
         </div>
       </Reveal>
     </Section>
