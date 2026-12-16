@@ -120,36 +120,50 @@ export function Countdown() {
   );
 }
 
+/* ---------- Responsive Google Map Frame (avoids transform/lazy-load OOPIF sizing bugs on mobile) ---------- */
+function MapFrame({ title, src, className = '' }) {
+  return (
+    <div className={`relative w-full overflow-hidden bg-cream-deep ${className}`}>
+      <iframe
+        title={title}
+        src={src}
+        width="100%"
+        height="100%"
+        className="absolute inset-0 block h-full w-full border-0"
+        referrerPolicy="no-referrer-when-downgrade"
+        allowFullScreen
+      />
+    </div>
+  );
+}
+
 /* ---------- Date-grouped event list (used by Timeline & Pre-wedding) ---------- */
 function EventList({ events, showDescription = true }) {
   const { lang, t, ui } = useSite();
   return groupByDate(events).map((g) => (
-    <Reveal key={g.date} className="mb-9">
-      <div className="mb-4 flex items-center gap-3 text-gold">
-        <span className="h-px flex-1 bg-gold/40" />
-        <h3 className="font-display text-sm uppercase tracking-[.14em]">{fmtDate(g.date, lang, HEADER)}</h3>
-        <span className="h-px flex-1 bg-gold/40" />
-      </div>
+    <div key={g.date} className="mb-9">
+      <Reveal>
+        <div className="mb-4 flex items-center gap-3 text-gold">
+          <span className="h-px flex-1 bg-gold/40" />
+          <h3 className="font-display text-sm uppercase tracking-[.14em]">{fmtDate(g.date, lang, HEADER)}</h3>
+          <span className="h-px flex-1 bg-gold/40" />
+        </div>
+      </Reveal>
       <ul className="space-y-5">
         {g.items.map((e) => (
-          <li key={e.id || e.title.en + e.time} className="flex gap-4">
-            <span className="w-24 shrink-0 pt-0.5 text-right font-display text-sm text-gold">{fmtTime(e.time, lang)}</span>
-            <div className="min-w-0 flex-1 border-l-2 border-gold/50 pl-4">
+          <li key={e.id || e.title.en + e.time} className="flex flex-col gap-1.5 sm:flex-row sm:gap-4">
+            <span className="font-display text-sm text-gold sm:w-24 sm:shrink-0 sm:pt-0.5 sm:text-right">{fmtTime(e.time, lang)}</span>
+            <div className="min-w-0 flex-1 border-l-2 border-gold/50 pl-3.5 sm:pl-4">
               <p className="font-display text-lg font-semibold leading-snug text-ink">{t(e.title)}</p>
               {showDescription && t(e.description) && <p className="font-body italic text-ink/75">{t(e.description)}</p>}
               {t(e.location) && <p className="font-body italic text-ink/75">{t(e.location)}</p>}
               {hasEventMap(e) && (
                 <div className="mt-3 space-y-2.5">
-                  <div className="overflow-hidden rounded-xl border border-gold/30 shadow-[0_10px_24px_rgba(90,65,20,.16)]">
-                    <iframe
-                      title={`${t(e.title)} – ${t(e.location)}`}
-                      src={eventMapEmbedSrc(e, lang)}
-                      className="block h-48 w-full border-0"
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      allowFullScreen
-                    />
-                  </div>
+                  <MapFrame
+                    title={`${t(e.title)} – ${t(e.location)}`}
+                    src={eventMapEmbedSrc(e, lang)}
+                    className="h-52 rounded-xl border border-gold/30 shadow-[0_10px_24px_rgba(90,65,20,.16)] sm:h-56"
+                  />
                   <a href={eventMapOpenLink(e)} target="_blank" rel="noopener noreferrer" className="pill">
                     <IconPin size={16} /> {ui('openMaps')}
                   </a>
@@ -159,7 +173,7 @@ function EventList({ events, showDescription = true }) {
           </li>
         ))}
       </ul>
-    </Reveal>
+    </div>
   ));
 }
 
@@ -197,15 +211,17 @@ export function Venue() {
           <p className="font-display text-xl font-semibold text-ink">{t(v.name)}</p>
           <p className="mx-auto mt-1 max-w-sm font-body italic text-ink/75">{t(v.address)}</p>
         </div>
-        <div className="mt-6 overflow-hidden rounded-2xl border border-gold/30 shadow-[0_14px_36px_rgba(90,65,20,.22)]">
-          <iframe title={t(v.name)} src={mapEmbedSrc(v, lang)} className="block h-64 w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-        </div>
-        <div className="mt-5 text-center">
-          <a href={mapOpenLink(v)} target="_blank" rel="noopener noreferrer" className="btn-gold">
-            <IconPin /> {ui('openMaps')}
-          </a>
-        </div>
       </Reveal>
+      <MapFrame
+        title={t(v.name)}
+        src={mapEmbedSrc(v, lang)}
+        className="mt-6 h-64 rounded-2xl border border-gold/30 shadow-[0_14px_36px_rgba(90,65,20,.22)] sm:h-72"
+      />
+      <div className="mt-5 text-center">
+        <a href={mapOpenLink(v)} target="_blank" rel="noopener noreferrer" className="btn-gold">
+          <IconPin /> {ui('openMaps')}
+        </a>
+      </div>
     </Section>
   );
 }
